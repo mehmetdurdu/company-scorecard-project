@@ -25,7 +25,7 @@ fix-2 lands here with `Deferred by: auto`). Nothing lands here without that deci
   — Recommendation: satış kararı; v1'de faturalama modülü yok — Deferred by: MehmetDurdu25, 2026-12-12, yazılımı etkilemiyor
 - **B-5** — KDV dahil gösterim tercihi — Source: bootstrap 2026-12-12 — Severity: Info
   — Recommendation: parametre ekleme; her yerde 'KDV hariç' etiketi kullan, pilotta yeniden sor — Deferred by: MehmetDurdu25, 2026-12-12, v1 sade kalsın
-
-- **B-6** — Yükleniyor ekranı mockup'ı uygulamayla eşitlensin: dönem adları yanıttan önce bilinmez, kurum adı yer tutucusu yok, ay başına tek çubuk, çizgi genişlikleri farklı (sonraki karne spec'inin mockup'ında) — Source: spec 0001 VERIFY I-1, 2026-12-12 — Severity: Info
-
-- **B-7** — Mockup'a açık telefon menüsü durumu eklensin (sonraki arayüz spec'inin mockup'ında) — Source: spec 0001 VERIFY I-2, 2026-12-12 — Severity: Info
+- **B-6** — Yükleniyor ekranı mockup'tan farklı: kurum adı yer tutucusu ve ay adları yok, ay başına tek çubuk, dönemsiz başlıklar, farklı çizgi genişlikleri — Source: spec 0001, VERIFY round 1, I-1 (frontend/src/scorecard/ScorecardView.tsx) — Severity: Info
+  — Recommendation: mockup'ı sonraki karne spec'inde uygulamayla eşitle — Deferred by: MehmetDurdu25, 2026-12-12, dönem adları yanıttan önce bilinemez, işlev kaybı yok
+- **B-7** — Mockup'ta açık telefon menüsü durumu yok — Source: spec 0001, VERIFY round 1, I-2 (Karne-telefon mockup'ı) — Severity: Info
+  — Recommendation: sonraki arayüz spec'inin mockup'ına ekle — Deferred by: MehmetDurdu25, 2026-12-12, uygulama spec'in metnine uyuyor
