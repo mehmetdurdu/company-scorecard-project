@@ -46,24 +46,19 @@ export function ScorecardSkeleton() {
     </>
   );
   return (
-    <>
-      <p role="status" className={styles.loading}>
-        Karne yükleniyor…
-      </p>
-      <Frame
-        targetLabel="Çeyrek hedefi → gerçekleşen"
-        expensesLabel="Gider dağılımı"
-        figure={() => placeholder}
-        chart={
-          <div className={styles.skeletonBars} aria-hidden="true">
-            {[95, 95, 110, 120, 120, 130].map((height, index) => (
-              <div key={index} style={{ height }} />
-            ))}
-          </div>
-        }
-        list={() => <div className={styles.message}>{placeholder}</div>}
-      />
-    </>
+    <Frame
+      targetLabel="Çeyrek hedefi → gerçekleşen"
+      expensesLabel="Gider dağılımı"
+      figure={() => placeholder}
+      chart={
+        <div className={styles.skeletonBars} aria-hidden="true">
+          {[95, 95, 110, 120, 120, 130].map((height, index) => (
+            <div key={index} style={{ height }} />
+          ))}
+        </div>
+      }
+      list={() => <div className={styles.message}>{placeholder}</div>}
+    />
   );
 }
 

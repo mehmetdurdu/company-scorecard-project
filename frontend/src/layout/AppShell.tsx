@@ -7,12 +7,14 @@ interface Props {
   title: string;
   /** Under the menu; nothing is shown until the organization is known. */
   organization?: ReactNode;
+  /** Announced to screen readers; its region stays in the page, because only changes in it are read out. */
+  status?: string;
   children: ReactNode;
 }
 
 export const MAIN_ID = 'icerik';
 
-export function AppShell({ title, organization, children }: Props) {
+export function AppShell({ title, organization, status, children }: Props) {
   // Only the phone layout hides the menu; on the desktop it is always there and the button is not.
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -66,6 +68,9 @@ export function AppShell({ title, organization, children }: Props) {
       <div className={styles.page}>
         <header className={styles.header}>{title}</header>
         <main id={MAIN_ID} tabIndex={-1} className={styles.main}>
+          <p role="status" className={styles.status}>
+            {status}
+          </p>
           {children}
         </main>
       </div>

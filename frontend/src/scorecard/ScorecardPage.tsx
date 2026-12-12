@@ -35,7 +35,7 @@ export function ScorecardPage() {
   switch (state.kind) {
     case 'loading':
       return (
-        <AppShell title="Karne">
+        <AppShell title="Karne" status="Karne yükleniyor…">
           <ScorecardSkeleton />
         </AppShell>
       );

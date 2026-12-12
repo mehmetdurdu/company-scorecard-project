@@ -39,7 +39,7 @@ describe('ScorecardPage', () => {
 
     expect(await screen.findByText('Örnek Kurum A')).toBeVisible();
     expect(screen.getByRole('banner')).toHaveTextContent('Karne — 2026 Q4');
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
   it('shows the error without technical details and loads again on request', async () => {
@@ -74,13 +74,18 @@ describe('ScorecardPage', () => {
     vi.stubGlobal('fetch', vi.fn(silence));
     render(<ScorecardPage />);
 
+    const announcer = screen.getByRole('status');
     await act(() => vi.advanceTimersByTimeAsync(9_999));
-    expect(screen.getByRole('status')).toBeVisible();
+    expect(announcer).toHaveTextContent('Karne yükleniyor…');
 
     await act(() => vi.advanceTimersByTimeAsync(1));
     expect(screen.getByRole('alert')).toHaveTextContent('Karne yüklenemedi');
+    expect(announcer).toBeEmptyDOMElement();
+
+    // The same element gets the text again: screen readers announce a change in a region they already know.
     fireEvent.click(screen.getByRole('button', { name: 'Tekrar dene' }));
-    expect(screen.getByRole('status')).toBeVisible();
+    expect(screen.getByRole('status')).toBe(announcer);
+    expect(announcer).toHaveTextContent('Karne yükleniyor…');
   });
 
   it('shows no access, without the reason and without a retry, when there is no organization', async () => {

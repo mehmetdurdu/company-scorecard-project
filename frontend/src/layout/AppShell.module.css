@@ -83,6 +83,16 @@
   padding: 24px 28px 40px;
 }
 
+.status {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Takes no room while empty; display: none would remove the region for screen readers. */
+.status:empty {
+  position: absolute;
+}
+
 .main:focus {
   outline: none;
 }
