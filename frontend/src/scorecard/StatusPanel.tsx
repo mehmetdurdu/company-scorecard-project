@@ -8,7 +8,7 @@ export function LoadError({ onRetry }: { onRetry: () => void }) {
         <ErrorIcon size={30} />
       </span>
       <h1 className={styles.title}>Karne yüklenemedi</h1>
-      <p className={styles.text}>Sunucuya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.</p>
+      <p className={styles.text}>Bir sorun oluştu. Bağlantınızı kontrol edip yeniden deneyin.</p>
       <button type="button" className={styles.button} onClick={onRetry}>
         Tekrar dene
       </button>
@@ -23,7 +23,7 @@ export function NoAccess() {
         <LockIcon size={30} />
       </span>
       <h1 className={styles.title}>Bu sayfayı görüntüleyemiyorsunuz</h1>
-      <p className={styles.text}>Hesabınıza bağlı bir kurum bulunamadı. Kurum sahibinden erişim isteyin.</p>
+      <p className={styles.text}>Erişim için yöneticinize başvurun.</p>
     </section>
   );
 }

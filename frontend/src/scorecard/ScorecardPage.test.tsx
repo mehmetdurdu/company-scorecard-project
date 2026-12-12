@@ -49,7 +49,9 @@ describe('ScorecardPage', () => {
     );
     render(<ScorecardPage />);
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Karne yüklenemedi');
+    expect((await screen.findByRole('alert')).textContent).toBe(
+      'Karne yüklenemediBir sorun oluştu. Bağlantınızı kontrol edip yeniden deneyin.Tekrar dene',
+    );
     expect(document.body).not.toHaveTextContent(/Npgsql|unexpected_error|500/);
 
     await userEvent.click(screen.getByRole('button', { name: 'Tekrar dene' }));
@@ -85,7 +87,9 @@ describe('ScorecardPage', () => {
     stubFetch(() => answer(403, { title: 'No organization is available.', code: 'organization_unavailable' }));
     render(<ScorecardPage />);
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Bu sayfayı görüntüleyemiyorsunuz');
+    expect((await screen.findByRole('alert')).textContent).toBe(
+      'Bu sayfayı görüntüleyemiyorsunuzErişim için yöneticinize başvurun.',
+    );
     expect(document.body).not.toHaveTextContent(/organization|403/);
     expect(screen.queryByRole('button', { name: 'Tekrar dene' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Çeyreğin durumu' })).not.toBeInTheDocument();
