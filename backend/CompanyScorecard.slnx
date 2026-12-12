@@ -1,5 +1,9 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CompanyScorecard.SharedKernel/CompanyScorecard.SharedKernel.csproj" />
+  </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/ArchitectureFixtures/ArchitectureFixtures.csproj" />
     <Project Path="tests/CompanyScorecard.ArchitectureTests/CompanyScorecard.ArchitectureTests.csproj" />
     <Project Path="tests/CompanyScorecard.IntegrationTests/CompanyScorecard.IntegrationTests.csproj" />
     <Project Path="tests/CompanyScorecard.UnitTests/CompanyScorecard.UnitTests.csproj" />

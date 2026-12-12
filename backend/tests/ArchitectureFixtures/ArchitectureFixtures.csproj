@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Deliberate violations of docs/architecture.md, Forbidden dependencies. Each root namespace
+       holds one violation; nothing outside the architecture tests references this project. -->
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);CA1822;CA1052;CA1034;CA1716;CA1724</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+  </ItemGroup>
+</Project>

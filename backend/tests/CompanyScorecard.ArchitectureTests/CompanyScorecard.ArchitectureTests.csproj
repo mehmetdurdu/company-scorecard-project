@@ -1,1 +1,11 @@
-<Project Sdk="Microsoft.NET.Sdk" />
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="TngTech.ArchUnitNET" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Every project under src, so a new module is covered without editing this file. -->
+    <ProjectReference Include="../../src/*/*.csproj" />
+    <ProjectReference Include="../ArchitectureFixtures/ArchitectureFixtures.csproj" />
+    <AssemblyMetadata Include="SourceRoot" Value="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../src'))" />
+  </ItemGroup>
+</Project>
