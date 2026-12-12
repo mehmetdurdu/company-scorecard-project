@@ -1,5 +1,8 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/CompanyScorecard.Identity.Contracts/CompanyScorecard.Identity.Contracts.csproj" />
+    <Project Path="src/CompanyScorecard.Identity/CompanyScorecard.Identity.csproj" />
+    <Project Path="src/CompanyScorecard.SharedKernel.Persistence/CompanyScorecard.SharedKernel.Persistence.csproj" />
     <Project Path="src/CompanyScorecard.SharedKernel/CompanyScorecard.SharedKernel.csproj" />
   </Folder>
   <Folder Name="/tests/">
@@ -7,5 +10,8 @@
     <Project Path="tests/CompanyScorecard.ArchitectureTests/CompanyScorecard.ArchitectureTests.csproj" />
     <Project Path="tests/CompanyScorecard.IntegrationTests/CompanyScorecard.IntegrationTests.csproj" />
     <Project Path="tests/CompanyScorecard.UnitTests/CompanyScorecard.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/CompanyScorecard.DbSetup/CompanyScorecard.DbSetup.csproj" />
   </Folder>
 </Solution>
