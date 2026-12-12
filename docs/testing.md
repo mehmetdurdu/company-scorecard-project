@@ -13,9 +13,10 @@
 | Bileşen | Vitest + React Testing Library | arayüz durumları: boş, yükleniyor, hata, başarılı, yetkisiz | fast |
 | Entegrasyon | xUnit + Testcontainers (PostgreSQL 18) | API, SQL, RLS izolasyonu, eşzamanlılık | yalnız full |
 
-- Planlanan yerleşim: `backend/src`, `backend/tests`, `frontend/src` (bileşen testi bileşenin yanında).
-  Yürüyen iskelet kurar.
-- Entegrasyon testleri `[Trait("Category", "Integration")]` taşır; fast ve full bu seçiciyle ayrılır.
+- Yerleşim: `backend/src`, `backend/tests`, `frontend/src` (bileşen testi bileşenin yanında).
+- Test paketi `xunit.v3.mtp-off`: düz `xunit.v3`, .NET 10 SDK'da `dotnet test --filter` ile çalışmaz.
+- Entegrasyon testleri `Category=Integration` özelliğini derleme düzeyinde taşır
+  (`CompanyScorecard.IntegrationTests/AssemblyInfo.cs`); fast ve full bu seçiciyle ayrılır.
 - Her koşu temiz bir veritabanıyla başlar. Bellek içi veritabanı kullanılmaz: RLS'yi kanıtlayamaz.
 - **Deterministik mod:** saat `TimeProvider` ile sabit, kültür `tr-TR`, saat dilimi `Europe/Istanbul`,
   rastgelelik sabit tohumlu. Arayüz testlerinde sahte saat kullanılır; animasyon uygulamanın test

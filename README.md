@@ -1,3 +1,30 @@
+# Şirket Karnesi (Company Scorecard)
+
+KOBİ'ler için çok kiracılı yönetim karnesi. Kurallar: `AGENTS.md`; mimari: `docs/architecture.md`.
+
+## Yerelde çalıştırma
+
+Gerekenler: .NET SDK 10, Node 26, Docker. Komutlar depo kökünde, Git Bash / sh ile:
+
+```bash
+cp .env.example .env          # ardından her CHANGE_ME'yi değiştir
+docker compose up -d --wait   # PostgreSQL 18
+
+# Rolleri ve şemayı kurar, örnek kurumu ekler (kimlik: appsettings.Development.json)
+(set -a; . ./.env; dotnet run --project backend/tools/CompanyScorecard.DbSetup -- \
+  --organization 019b0000-0000-7000-8000-000000000001 "Örnek Kurum")
+
+# API: yalnız kendi bağlantısını alır → http://localhost:5080
+(. ./.env; export ConnectionStrings__App; dotnet run --project backend/src/CompanyScorecard.Api)
+
+# Önyüz, ikinci bir terminalde → http://localhost:5173
+npm ci --prefix frontend && npm run dev --prefix frontend
+```
+
+Doğrulama: `./scripts/check` (hızlısı: `./scripts/check --fast`). Veritabanını silmek: `docker compose down -v`.
+
+---
+
 # ANEW — AI Native Engineering Workspace
 
 **A general-purpose, technology-agnostic bootstrap for building software with AI — under control.**

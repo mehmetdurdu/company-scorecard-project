@@ -1,0 +1,18 @@
+# Local development database only. Passwords come from .env (copy .env.example).
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: scorecard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env and set it}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d scorecard"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  db-data:

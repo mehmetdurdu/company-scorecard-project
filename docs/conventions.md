@@ -29,6 +29,17 @@ Sürümler yürüyen iskelette `global.json`, `.nvmrc` ve `package-lock.json` il
 - Veritabanı: snake_case; şema adı modül adıdır.
 - Test adı davranışı anlatır ve kuralı anar: `BR9_remainder_goes_to_last_installment`.
 
+## Mockup for UI specs
+
+Arayüzü olan her spec, onaydan önce brief'in ilgili görsel örneğine uygun bir mockup'a bağlanır
+([ADR 0003](decisions/0003-mockup-per-ui-spec.md)):
+- `Design reference` satırı mockup'ın (Claude artifact) bağlantısını **ve onaylanan sürümünü** taşır;
+  arayüzü olan spec'te "none" yazılmaz.
+- Mockup, spec'in listelediği her ekran durumunu gösterir. Brief'ten her sapma spec'te gerekçesiyle yazılır.
+- Brief'te örneği olmayan ekran (Giderler, Hedefler, telefon) aynı görsel dili kullanır.
+- Onaydan sonra değişen mockup spec değişikliğidir (R-08).
+- Brief yalnız yerelde, `docs/brief/` altında durur; depo public olduğu için git'e girmez.
+
 ## Error handling
 
 - Beklenen iş kuralı hatası `Result` ile döner; istisna yalnız beklenmeyen durum içindir.
@@ -62,8 +73,16 @@ Sürümler yürüyen iskelette `global.json`, `.nvmrc` ve `package-lock.json` il
 - Görünen numarayı "en büyük + 1" ile üretmek eşzamanlı kayıtta çakışır — kurum başına kilitli sayaç ve
   tekil kısıt kullan — from bootstrap
 
+- Kiracı işlemi dışındaki veritabanı sorgusu hata vermez, boş döner — okuma ve yazmayı
+  `TenantDbContext.InTenantTransactionAsync` ile yap — from 0001
+- Migration'da açılan kiracı tablosu kendiliğinden korunmaz — aynı migration'da `EnableTenantIsolation`
+  çağır, varlığı `OwnedByTenant` ile tanıt — from 0001
+
 ## Enforced by tooling
 
-Henüz hiçbiri: kod yok. Yürüyen iskelet şunları `scripts/check`'e bağlar ve bu bölümü günceller:
-C# nullable + uyarılar hata, TypeScript `strict`, ESLint, biçim denetimi, mimari testler
-(`docs/architecture.md`, Forbidden dependencies).
+`scripts/check` şunları zorlar:
+- **C#:** nullable ve bütün uyarılar hata (`backend/Directory.Build.props`), biçim (`dotnet format`),
+  yasak bağımlılıklar (`CompanyScorecard.ArchitectureTests`).
+- **TypeScript:** `strict`, ESLint (`typescript-eslint` strict, React hooks).
+- **Kiracı tabloları:** RLS'si veya politikası eksik bir tablo `TenantTableGuardTests`'i kırmızıya çevirir.
+- **Sürümler:** `global.json`, `.nvmrc`, `packages.lock.json`, `package-lock.json`.
