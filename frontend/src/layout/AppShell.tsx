@@ -18,6 +18,14 @@ export function AppShell({ title, organization, status, children }: Props) {
   // Only the phone layout hides the menu; on the desktop it is always there and the button is not.
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const statusRegion = useRef<HTMLParagraphElement>(null);
+
+  // Not rendered as a child: the region would then arrive with its text on the first load.
+  useEffect(() => {
+    if (statusRegion.current) {
+      statusRegion.current.textContent = status ?? '';
+    }
+  }, [status]);
 
   // On the document: the focus may be anywhere, or nowhere after a click on plain text.
   useEffect(() => {
@@ -68,9 +76,7 @@ export function AppShell({ title, organization, status, children }: Props) {
       <div className={styles.page}>
         <header className={styles.header}>{title}</header>
         <main id={MAIN_ID} tabIndex={-1} className={styles.main}>
-          <p role="status" className={styles.status}>
-            {status}
-          </p>
+          <p ref={statusRegion} role="status" className={styles.status} />
           {children}
         </main>
       </div>

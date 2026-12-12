@@ -3,6 +3,22 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { AppShell } from './AppShell';
 
+it('puts the status into its region after the region is on the page, on the first load too', () => {
+  const observer = new MutationObserver(() => undefined);
+  observer.observe(document.body, { childList: true, characterData: true, subtree: true });
+
+  render(
+    <AppShell title="Karne" status="Karne yükleniyor…">
+      içerik
+    </AppShell>,
+  );
+
+  const region = screen.getByRole('status');
+  expect(region).toHaveTextContent('Karne yükleniyor…');
+  expect(observer.takeRecords().map((record) => record.target)).toContain(region);
+  observer.disconnect();
+});
+
 /** Which layout shows the button is CSS (max-width: 760px); the 390 px layout itself is checked in VERIFY. */
 describe('AppShell menu', () => {
   it('opens and closes with the button', async () => {
