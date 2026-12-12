@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { answer, scorecard } from '../test-data';
@@ -39,7 +39,9 @@ describe('ScorecardPage', () => {
 
     expect(await screen.findByText('Örnek Kurum A')).toBeVisible();
     expect(screen.getByRole('banner')).toHaveTextContent('Karne — 2026 Q4');
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    });
   });
 
   it('shows the error without technical details and loads again on request', async () => {
