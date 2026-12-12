@@ -1,18 +1,32 @@
 # Testing
 
-> **Template — filled during bootstrap.**
-
 ## The contract
 - Every acceptance criterion maps to at least one test (criterion ↔ test map lives in the plan).
 - Tests assert **behavior**, not implementation details or mere status codes.
 - The whole suite runs inside `scripts/check` — one command, everywhere.
 
 ## Frameworks & layout
-<!-- Test framework(s), where tests live, naming pattern. -->
+| Katman | Araç | Kapsam | Profil |
+|---|---|---|---|
+| Birim | xUnit | domain kuralları | fast |
+| Mimari | xUnit | `docs/architecture.md`, Forbidden dependencies | fast |
+| Bileşen | Vitest + React Testing Library | arayüz durumları: boş, yükleniyor, hata, başarılı, yetkisiz | fast |
+| Entegrasyon | xUnit + Testcontainers (PostgreSQL 18) | API, SQL, RLS izolasyonu, eşzamanlılık | yalnız full |
+
+- Planlanan yerleşim: `backend/src`, `backend/tests`, `frontend/src` (bileşen testi bileşenin yanında).
+  Yürüyen iskelet kurar.
+- Entegrasyon testleri `[Trait("Category", "Integration")]` taşır; fast ve full bu seçiciyle ayrılır.
+- Her koşu temiz bir veritabanıyla başlar. Bellek içi veritabanı kullanılmaz: RLS'yi kanıtlayamaz.
+- **Deterministik mod:** saat `TimeProvider` ile sabit, kültür `tr-TR`, saat dilimi `Europe/Istanbul`,
+  rastgelelik sabit tohumlu. Arayüz testlerinde sahte saat kullanılır; animasyon uygulamanın test
+  anahtarıyla ve azaltılmış hareket tercihiyle kapatılır.
 
 ## What must be tested
-<!-- e.g. every business rule (BR-n), every boundary/forbidden dependency; the e2e journeys and
-     budget, if the project has e2e at all (Test layers). -->
+- Her iş kuralı (`docs/domain.md`, BR-n): en az bir birim testi; para kurallarında sınır değerler de.
+- Her yasak bağımlılık (`docs/architecture.md`): bir mimari test.
+- Her kiracı tablosu: başka kurumun kaydının okunamadığını ve değiştirilemediğini gösteren entegrasyon testi.
+- Yetki matrisinin (`docs/security.md`) her satırı: izinli ve izinsiz rol.
+- **e2e yok.** Kritik yolculuk bileşen ve entegrasyon testleriyle kanıtlanır; e2e eklemek yeni bir karardır.
 
 ## Test layers
 1. **The cheapest test that proves the criterion.** Unit first, then component or integration
