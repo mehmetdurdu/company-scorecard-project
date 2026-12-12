@@ -36,12 +36,14 @@ gerçek adımlarla çalışır. Giriş, müşteri, teklif, iş, gider, hedef ve 
     gelir − gider ("Henüz kayıt yok"), geciken tahsilat ("Geciken tahsilat yok"). Grafikte içinde bulunulan
     ay dahil son 6 ayın adı ve "Hedef ve tahsilat girildikçe grafik oluşur." yazısı görünür.
   - **Yükleniyor:** aynı düzenin gri yer tutucuları ve "Karne yükleniyor…".
-  - **Hata:** "Karne yüklenemedi" ve "Tekrar dene" düğmesi. 10 saniyede yanıt gelmezse de bu durum görünür.
-  - **Yetkisiz (kurum yok):** "Bu sayfayı görüntüleyemiyorsunuz". Nedeni (ayar yok / kurum yok) söylenmez.
+  - **Hata:** "Karne yüklenemedi", "Bir sorun oluştu. Bağlantınızı kontrol edip yeniden deneyin." ve
+    "Tekrar dene" düğmesi. 10 saniyede yanıt gelmezse de bu durum görünür.
+  - **Yetkisiz (kurum yok):** "Bu sayfayı görüntüleyemiyorsunuz", "Erişim için yöneticinize başvurun."
+    Nedeni (ayar yok / kurum yok) söylenmez.
   - **Telefon:** tek sütun; menü, üstteki düğmeyle açılır ve kapanır.
 - Menü: Karne · Teklif Hattı · İşler ve Gelir · Giderler · Hedefler · Ayarlar. Yalnız Karne etkindir;
   diğerleri pasiftir ve "Yakında" yazar.
-- Design reference: https://claude.ai/artifact/8auHQEWo2SNQaLJ4fGHBtW — sürüm `1797065524-de7d`, 2026-12-12
+- Design reference: https://claude.ai/artifact/8auHQEWo2SNQaLJ4fGHBtW — sürüm `1797071087-23d4`, 2026-12-12
   (yalnız sahibine açık). Görsel dayanak: brief Ekran 1 (yerelde, ADR 0003).
 - Brief'ten sapmalar: sağ üstte kullanıcı adı yok (giriş yok); "son güncelleme" yok (veri yok); büyük
   harflerde Türkçe İ doğru yazılır; bazı gri yazılar kontrast için koyudur.
