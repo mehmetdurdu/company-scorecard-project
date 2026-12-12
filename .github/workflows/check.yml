@@ -32,7 +32,36 @@ jobs:
             echo "scripts/check.conf not present yet (pre-bootstrap) — skipping."
           fi
 
+  # The ANEW VS Code extension is template code; its tests expect an unconfigured AGENTS.md, so they
+  # fail in a bootstrapped project. They run only when extensions/ changes.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      extension: ${{ steps.diff.outputs.extension }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the diff needs the base commit
+      - name: Does this change touch extensions/?
+        id: diff
+        env:
+          DEFAULT: ${{ github.event.repository.default_branch }}
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # pull request: its base · push to the default branch: the previous tip · other branch: the default branch
+          if [ -n "$PR_BASE" ]; then base=$PR_BASE
+          elif [ "$GITHUB_REF_NAME" = "$DEFAULT" ]; then base=$BEFORE
+          else base=origin/$DEFAULT; fi
+          rc=0; git diff --quiet "$base...HEAD" -- extensions || rc=$?
+          # 0 = untouched; 1 = changed; anything else = not comparable, so run the tests
+          if [ "$rc" -eq 0 ]; then run=false; else run=true; fi
+          echo "base=$base rc=$rc extension=$run"
+          echo "extension=$run" >> "$GITHUB_OUTPUT"
+
   extension:
+    needs: changes
+    if: needs.changes.outputs.extension == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
