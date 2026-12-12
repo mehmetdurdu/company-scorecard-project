@@ -14,3 +14,14 @@ fix-2 lands here with `Deferred by: auto`). Nothing lands here without that deci
   — Recommendation: <the reviewer's action> — Deferred by: <name, or auto>, <YYYY-MM-DD>, <why>
   A decision deferred at bootstrap (its REPORT) uses Source: bootstrap <YYYY-MM-DD>.
 -->
+
+- **B-1** — Tahakkuk (hak ediş) esası gerçekleşme için kurum parametresi olsun mu — Source: bootstrap 2026-12-12 — Severity: Info
+  — Recommendation: v1'de yalnız nakit; pilotta talep gelirse v2'de ele al — Deferred by: MehmetDurdu25, 2026-12-12, v1 sade kalsın
+- **B-2** — Ay kapanışı kilidi — Source: bootstrap 2026-12-12 — Severity: Info
+  — Recommendation: v1'de serbest + EventLog; pilotun geri bildirimiyle karar ver — Deferred by: MehmetDurdu25, 2026-12-12, pilot verisi gerekiyor
+- **B-3** — Ek hedef metrikleri (yeni iş sayısı, marj, tahsilat oranı) — Source: bootstrap 2026-12-12 — Severity: Info
+  — Recommendation: pilot sonrası, talep sırasına göre ekle — Deferred by: MehmetDurdu25, 2026-12-12, v1'in tek metriği tahsil edilen gelir
+- **B-4** — Fiyatlama modeli (kurum başı / kullanıcı başı) — Source: bootstrap 2026-12-12 — Severity: Info
+  — Recommendation: satış kararı; v1'de faturalama modülü yok — Deferred by: MehmetDurdu25, 2026-12-12, yazılımı etkilemiyor
+- **B-5** — KDV dahil gösterim tercihi — Source: bootstrap 2026-12-12 — Severity: Info
+  — Recommendation: parametre ekleme; her yerde 'KDV hariç' etiketi kullan, pilotta yeniden sor — Deferred by: MehmetDurdu25, 2026-12-12, v1 sade kalsın
