@@ -119,11 +119,6 @@
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16"
         }
       },
-      "Microsoft.Extensions.DependencyInjection.Abstractions": {
-        "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "kKh8j78Ec09QGH5Vp82pHxlPIa6U1svZPpGDdKSLK9/3sj02Ot93CDLGZQe8rX8T0ga8dGmD4cOJM302qwMzxw=="
-      },
       "Microsoft.Extensions.Logging": {
         "type": "Transitive",
         "resolved": "10.0.16",
@@ -262,6 +257,13 @@
           "Microsoft.EntityFrameworkCore.Relational": "[10.0.16, )"
         }
       },
+      "companyscorecard.api": {
+        "type": "Project",
+        "dependencies": {
+          "CompanyScorecard.Identity": "[1.0.0, )",
+          "CompanyScorecard.Scorecard": "[1.0.0, )"
+        }
+      },
       "companyscorecard.identity": {
         "type": "Project",
         "dependencies": {
@@ -271,6 +273,14 @@
       },
       "companyscorecard.identity.contracts": {
         "type": "Project"
+      },
+      "companyscorecard.scorecard": {
+        "type": "Project",
+        "dependencies": {
+          "CompanyScorecard.Identity.Contracts": "[1.0.0, )",
+          "CompanyScorecard.SharedKernel": "[1.0.0, )",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.16, )"
+        }
       },
       "companyscorecard.sharedkernel": {
         "type": "Project"
@@ -306,6 +316,12 @@
           "Microsoft.Extensions.Configuration.Abstractions": "10.0.16",
           "Microsoft.Extensions.Logging": "10.0.16"
         }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "kKh8j78Ec09QGH5Vp82pHxlPIa6U1svZPpGDdKSLK9/3sj02Ot93CDLGZQe8rX8T0ga8dGmD4cOJM302qwMzxw=="
       },
       "Npgsql.EntityFrameworkCore.PostgreSQL": {
         "type": "CentralTransitive",

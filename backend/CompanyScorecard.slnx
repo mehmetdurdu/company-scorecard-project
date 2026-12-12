@@ -1,7 +1,9 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/CompanyScorecard.Api/CompanyScorecard.Api.csproj" />
     <Project Path="src/CompanyScorecard.Identity.Contracts/CompanyScorecard.Identity.Contracts.csproj" />
     <Project Path="src/CompanyScorecard.Identity/CompanyScorecard.Identity.csproj" />
+    <Project Path="src/CompanyScorecard.Scorecard/CompanyScorecard.Scorecard.csproj" />
     <Project Path="src/CompanyScorecard.SharedKernel.Persistence/CompanyScorecard.SharedKernel.Persistence.csproj" />
     <Project Path="src/CompanyScorecard.SharedKernel/CompanyScorecard.SharedKernel.csproj" />
   </Folder>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../CompanyScorecard.Identity/CompanyScorecard.Identity.csproj" />
+    <ProjectReference Include="../CompanyScorecard.Scorecard/CompanyScorecard.Scorecard.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CompanyScorecard.IntegrationTests" />
+  </ItemGroup>
+</Project>

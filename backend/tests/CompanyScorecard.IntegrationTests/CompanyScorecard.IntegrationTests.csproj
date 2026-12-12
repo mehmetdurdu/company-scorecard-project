@@ -1,8 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
     <PackageReference Include="Testcontainers.PostgreSql" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="../../src/CompanyScorecard.Api/CompanyScorecard.Api.csproj" />
     <ProjectReference Include="../../tools/CompanyScorecard.DbSetup/CompanyScorecard.DbSetup.csproj" />
   </ItemGroup>
 </Project>
