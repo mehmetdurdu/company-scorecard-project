@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/CompanyScorecard.ArchitectureTests/CompanyScorecard.ArchitectureTests.csproj" />
+    <Project Path="tests/CompanyScorecard.IntegrationTests/CompanyScorecard.IntegrationTests.csproj" />
+    <Project Path="tests/CompanyScorecard.UnitTests/CompanyScorecard.UnitTests.csproj" />
+  </Folder>
+</Solution>

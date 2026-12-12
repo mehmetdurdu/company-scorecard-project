@@ -22,3 +22,10 @@ extensions/vscode/*.vsix
 
 # Domain brief — kept local, never published (ADR 0003; this repository is public)
 /docs/brief/
+
+# Build output
+bin/
+obj/
+node_modules/
+/frontend/dist/
+TestResults/
