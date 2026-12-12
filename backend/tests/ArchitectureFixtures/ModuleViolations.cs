@@ -71,3 +71,9 @@ namespace Fixtures.ImportWrites.Import
 {
     public class ExcelImport(System.Data.Common.DbConnection connection) { public void Run() => connection.Open(); }
 }
+
+// A type outside its assembly's namespace; internal, because most module types are.
+namespace Fixtures.WrongNamespace
+{
+    internal sealed class Hidden;
+}

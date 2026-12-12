@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using ArchUnitNET.Domain;
 using ArchUnitNET.Loader;
 using Assembly = System.Reflection.Assembly;
@@ -28,9 +29,20 @@ public class ForbiddenDependencyTests
     private static ForbiddenDependencies Violating(string fixture) => new(s_fixtures, $"Fixtures.{fixture}");
 
     [Fact]
-    public void Namespaces_start_with_the_assembly_name() => Assert.All(
-        s_productAssemblies.SelectMany(a => a.GetExportedTypes()),
-        t => Assert.StartsWith(t.Assembly.GetName().Name!, t.Namespace, StringComparison.Ordinal));
+    public void Namespaces_start_with_the_assembly_name() =>
+        Assert.Empty(s_productAssemblies.SelectMany(TypesOutsideTheirAssembly));
+
+    [Fact]
+    public void Namespace_check_sees_internal_types() => Assert.Contains(
+        "Fixtures.WrongNamespace.Hidden", TypesOutsideTheirAssembly(Assembly.Load("ArchitectureFixtures")));
+
+    // The rules place a type by its namespace, so a misplaced one, internal included, would escape them all.
+    private static IEnumerable<string> TypesOutsideTheirAssembly(Assembly assembly) =>
+        from type in assembly.GetTypes()
+        where !type.IsDefined(typeof(CompilerGeneratedAttribute), inherit: false)
+        let name = assembly.GetName().Name
+        where type.Namespace != name && type.Namespace?.StartsWith($"{name}.", StringComparison.Ordinal) != true
+        select type.FullName;
 
     [Fact]
     public void Rule1_modules_use_each_other_through_Contracts_only() => Assert.Empty(s_rules.ModuleInternals());
