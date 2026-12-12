@@ -1,0 +1,55 @@
+/* Colors and type from the approved mockup (spec 0001, Design reference). */
+:root {
+  --ink: #0f172a;
+  --ink-soft: #1e293b;
+  --ink-skeleton: #334155;
+  --surface: #ffffff;
+  --ground: #f1f5f9;
+  --line: #e2e8f0;
+  --axis: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-label: #64748b;
+  --text-on-ink: #94a3b8;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-on-ink: #60a5fa;
+  --danger: #991b1b;
+  /* At least 3:1 against the background; dark areas set their own. */
+  --focus: var(--accent-strong);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: 16px/1.5 Inter, 'Segoe UI', Arial, sans-serif;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

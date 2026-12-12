@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CompanyScorecard.Identity.Contracts/CompanyScorecard.Identity.Contracts.csproj" />
+    <ProjectReference Include="../CompanyScorecard.SharedKernel.Persistence/CompanyScorecard.SharedKernel.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CompanyScorecard.IntegrationTests" />
+  </ItemGroup>
+</Project>

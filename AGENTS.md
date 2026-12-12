@@ -29,7 +29,7 @@ recommendation; ship, a Critical finding and a sensitive area stay human; `human
 |---|---|
 | Architecture & boundaries | `docs/architecture.md` |
 | Domain language & business rules | `docs/domain.md` |
-| Coding conventions | `docs/conventions.md` |
+| Coding conventions · mockup rule for every UI spec (read before writing one) | `docs/conventions.md` |
 | Testing rules | `docs/testing.md` |
 | Security rules | `docs/security.md` |
 | Git & branching rules | `docs/git.md` |

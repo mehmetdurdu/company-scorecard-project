@@ -22,6 +22,7 @@ ve "kazanıldı → iş + gelir planı" adımı tek veritabanı işleminde bitme
 | Import | Excel'den müşteri, açık teklif ve gider aktarımı | hiçbir iş verisi |
 | Digest | Haftalık karne e-postası | yalnız gönderim kaydı |
 | SharedKernel | Ortak değer tipleri (para, dönem), Result, EventLog yazımı | EventLog |
+| SharedKernel.Persistence | Kiracı veri erişiminin temeli: sorgu filtresi, yazma koruması, RLS kurulumu | hiçbir şey |
 
 Her modülün PostgreSQL'de kendi şeması vardır. Önyüz ayrı bir uygulamadır ve yalnız HTTP API ile konuşur.
 
@@ -40,6 +41,10 @@ Her modülün PostgreSQL'de kendi şeması vardır. Önyüz ayrı bir uygulamad�
 3. Scorecard hiçbir şey yazmaz. Digest dışında hiçbir modül Scorecard'a bağımlı olmaz.
 4. Import veritabanına doğrudan yazmaz; modüllerin `Contracts`'ından geçer, iş kuralları atlanmaz.
 5. Domain kodu ASP.NET Core'a, EF Core'a ve sistem saatine (`DateTime.Now`/`UtcNow`) bağımlı olmaz.
+
+Domain kodu = `CompanyScorecard.SharedKernel` derlemesi (SharedKernel.Persistence hariç) +
+`CompanyScorecard.<Module>.Domain` ad alanları. Denetimler: `backend/tests/CompanyScorecard.ArchitectureTests`;
+her yasağın bilerek ihlal edilmiş örneği `backend/tests/ArchitectureFixtures` içindedir.
 
 ## Delivery order (v1)
 
