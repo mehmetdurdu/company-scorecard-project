@@ -1,0 +1,121 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 230px;
+  background: var(--ink);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--ink-soft);
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--surface);
+}
+
+.logoAccent {
+  color: var(--accent-on-ink);
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--surface);
+  cursor: pointer;
+}
+
+.menu,
+.menuOpen {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.footer {
+  padding: 18px 24px 28px;
+  border-top: 1px solid var(--ink-soft);
+  font-size: 13px;
+  color: var(--text-on-ink);
+  overflow-wrap: anywhere;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  padding: 0 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 28px 40px;
+}
+
+.main:focus {
+  outline: none;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: auto;
+  }
+
+  .brand {
+    min-height: 60px;
+    padding: 0 8px 0 16px;
+  }
+
+  .menuButton {
+    display: flex;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .header {
+    min-height: 48px;
+    padding: 0 16px;
+  }
+
+  .main {
+    gap: 14px;
+    padding: 18px 16px 32px;
+  }
+}

@@ -1,0 +1,37 @@
+.list {
+  padding: 14px 0;
+}
+
+.current,
+.upcoming {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 24px;
+  font-size: 15px;
+}
+
+.current {
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.current:focus-visible {
+  outline-color: var(--surface);
+  outline-offset: -4px;
+}
+
+.upcoming {
+  color: var(--text-on-ink);
+}
+
+.name {
+  flex: 1;
+}
+
+.soon {
+  font-size: 12px;
+}
