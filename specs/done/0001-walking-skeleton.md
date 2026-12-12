@@ -1,6 +1,6 @@
 # Spec 0001 — Yürüyen iskelet: karne kabuğu ve kiracı izolasyonu
 
-- Status: In progress
+- Status: Shipped
 - Mode: lite
 - Plan: `specs/plans/0001-plan.md`
 - Self-critique: done
@@ -61,42 +61,42 @@ gerçek adımlarla çalışır. Giriş, müşteri, teklif, iş, gider, hedef ve 
   olarak verildi ve iskeletin amacı uçtan uca tek dilim.
 
 ## Acceptance criteria
-- [ ] AC-1 — Kayıtlı bir kurumun bağlamında Karne açılınca kurumun kayıttaki adı, menü, dört kart, grafik ve
+- [x] AC-1 — Kayıtlı bir kurumun bağlamında Karne açılınca kurumun kayıttaki adı, menü, dört kart, grafik ve
   iki liste, User experience'taki sıra ve boş durum metinleriyle görünür; hiçbir alanda rakamla tutar yoktur.
-- [ ] AC-2 — Veri beklenirken yükleniyor durumu görünür ve ekran okuyucuya duyurulur.
-- [ ] AC-3 — Sunucu hata verince ya da 10 saniyede yanıt vermeyince hata durumu görünür, teknik ayrıntı
+- [x] AC-2 — Veri beklenirken yükleniyor durumu görünür ve ekran okuyucuya duyurulur.
+- [x] AC-3 — Sunucu hata verince ya da 10 saniyede yanıt vermeyince hata durumu görünür, teknik ayrıntı
   görünmez; "Tekrar dene" yeniden yükler ve sunucu düzeldiyse karne açılır.
-- [ ] AC-4 — Kurum ayarı yoksa, ayardaki kurum kayıtlı değilse ya da ortam geliştirme/test değilse (ayar
+- [x] AC-4 — Kurum ayarı yoksa, ayardaki kurum kayıtlı değilse ya da ortam geliştirme/test değilse (ayar
   dolu olsa bile) yetkisiz durumu görünür ve hiçbir kurumun bilgisi dönmez.
-- [ ] AC-5 — A kurumunun bağlamında, istek adresinde, başlıklarında, çerezinde veya gövdesinde B kurumunun
+- [x] AC-5 — A kurumunun bağlamında, istek adresinde, başlıklarında, çerezinde veya gövdesinde B kurumunun
   kimliği verilse de yalnız A'nın verisi döner.
-- [ ] AC-6 — A'nın bağlamında B'nin kaydı okunamaz ve değiştirilemez; uygulama katmanındaki filtre devre dışı
+- [x] AC-6 — A'nın bağlamında B'nin kaydı okunamaz ve değiştirilemez; uygulama katmanındaki filtre devre dışı
   bırakıldığında da, kurum bağlamı hiç ayarlanmadığında da sonuç boştur. Uygulamanın veritabanı kullanıcısı
   bu korumayı aşamaz ve A'dan sonra aynı bağlantıyı kullanan istek A'nın bağlamını devralmaz.
-- [ ] AC-7 — Dönem kurumun saat dilimine göredir: Europe/Istanbul'da 31.12.2026 23:59'da "2026 Q4",
+- [x] AC-7 — Dönem kurumun saat dilimine göredir: Europe/Istanbul'da 31.12.2026 23:59'da "2026 Q4",
   01.01.2027 00:00'da "2027 Q1" görünür; 6 aylık etiketler yıl sınırını doğru geçer.
-- [ ] AC-8 — Yalnız Karne menü öğesi etkindir; diğer beşi tıklamayla ve klavyeyle sayfa açmaz. Bilinmeyen
+- [x] AC-8 — Yalnız Karne menü öğesi etkindir; diğer beşi tıklamayla ve klavyeyle sayfa açmaz. Bilinmeyen
   adres Karne'yi açar.
-- [ ] AC-9 — 390 px genişlikte içerik tek sütundur ve yatay kaydırma yoktur; menü düğmeyle ve klavyeyle
+- [x] AC-9 — 390 px genişlikte içerik tek sütundur ve yatay kaydırma yoktur; menü düğmeyle ve klavyeyle
   açılır, Esc ile kapanır, odak düğmeye döner.
-- [ ] AC-10 — Beş yasak bağımlılığın her biri için, ihlal edildiğinde kırmızıya dönen bir denetim vardır.
-- [ ] AC-11 — `scripts/check.conf`'ta planlanan dokuz adımın hepsi etkindir ve `./scripts/check` yeşildir;
+- [x] AC-10 — Beş yasak bağımlılığın her biri için, ihlal edildiğinde kırmızıya dönen bir denetim vardır.
+- [x] AC-11 — `scripts/check.conf`'ta planlanan dokuz adımın hepsi etkindir ve `./scripts/check` yeşildir;
   başarısız bir birim veya entegrasyon testi onu kırmızıya çevirir.
-- [ ] AC-12 — `docs/conventions.md`, arayüzü olan her spec'in brief'e uygun mockup bağlantısı ve sürümü
+- [x] AC-12 — `docs/conventions.md`, arayüzü olan her spec'in brief'e uygun mockup bağlantısı ve sürümü
   taşıması kuralını içerir ve ADR 0003'e bağlanır; `docs/brief/` altındaki dosyalar git'e eklenemez.
 
 ## Definition of Done
-- [ ] Every acceptance criterion mapped to proof (test or reproducible observation)
-- [ ] `scripts/check` green
-- [ ] Independent review done; real findings fixed, noise rejected with written rationale, deferred ones in `specs/backlog.md`
-- [ ] Docs / ADRs updated if behavior or architecture changed
-- [ ] Spec moved to `specs/done/` (it becomes immutable there)
+- [x] Every acceptance criterion mapped to proof (test or reproducible observation)
+- [x] `scripts/check` green
+- [x] Independent review done; real findings fixed, noise rejected with written rationale, deferred ones in `specs/backlog.md`
+- [x] Docs / ADRs updated if behavior or architecture changed
+- [x] Spec moved to `specs/done/` (it becomes immutable there)
 
 ## Scorecard (fill at ship — honest numbers make the process improvable)
 | Metric | Value |
 |---|---|
-| Spec revisions | |
-| Fix rounds | |
-| Review findings: real / noise / deferred | |
-| Regressions introduced | |
-| Bugs escaped to production | |
+| Spec revisions | 1 (R-08: hata ve yetkisiz metinleri) |
+| Fix rounds | 3 |
+| Review findings: real / noise / deferred | 12 / 0 / 2 (REVIEW 11 real; VERIFY 1 real, 2 deferred) |
+| Regressions introduced | 1 (fix-2'nin getirdiği kararsız test; fix-3'te kapandı) |
+| Bugs escaped to production | 0 (ship anında) |
