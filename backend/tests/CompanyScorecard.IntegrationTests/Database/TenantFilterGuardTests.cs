@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using System.Reflection;
 using CompanyScorecard.Identity.Persistence;
 using CompanyScorecard.SharedKernel;
@@ -17,19 +18,24 @@ public class TenantFilterGuardTests(TestDatabase database)
             .Select(f => Assembly.Load(Path.GetFileNameWithoutExtension(f)))
             .Where(a => a != typeof(TenantFilterGuardTests).Assembly)
             .SelectMany(a => a.GetTypes())
-            .Where(t => t.IsSubclassOf(typeof(TenantDbContext)) && !t.IsAbstract),
+            .Where(t => t.IsSubclassOf(typeof(DbContext)) && !t.IsAbstract),
     ];
 
     [Fact]
     public void Every_entity_of_every_module_is_filtered_by_the_organization()
     {
         Assert.Contains(typeof(IdentityDbContext), s_productContexts);
-        Assert.Empty(s_productContexts.SelectMany(Unfiltered));
+        Assert.Empty(s_productContexts.SelectMany(Violations));
     }
 
     [Fact]
-    public void Guard_catches_an_entity_without_the_tenant_filter() =>
-        Assert.Equal(["Forgotten", "OtherFilter"], Unfiltered(typeof(ForgetfulDbContext)).Order(StringComparer.Ordinal));
+    public void Guard_catches_an_entity_without_the_tenant_filter() => Assert.Equal(
+        ["ColumnOnly", "Forgotten", "OrShared", "OtherFilter"],
+        Violations(typeof(ForgetfulDbContext)).Order(StringComparer.Ordinal));
+
+    [Fact]
+    public void Guard_catches_a_context_outside_the_tenant_base() =>
+        Assert.Equal([$"{nameof(PlainDbContext)} is not a {nameof(TenantDbContext)}"], Violations(typeof(PlainDbContext)));
 
     /// <summary>A superuser connection, so Row-Level Security cannot hide a missing filter.</summary>
     [Fact]
@@ -47,8 +53,13 @@ public class TenantFilterGuardTests(TestDatabase database)
         return await db.Organizations.Select(o => o.Name).ToListAsync(TestContext.Current.CancellationToken);
     }
 
-    private static List<string> Unfiltered(Type context)
+    private static List<string> Violations(Type context)
     {
+        if (!context.IsSubclassOf(typeof(TenantDbContext)))
+        {
+            return [$"{context.Name} is not a {nameof(TenantDbContext)}"];
+        }
+
         var builder = (DbContextOptionsBuilder)Activator.CreateInstance(
             typeof(DbContextOptionsBuilder<>).MakeGenericType(context))!;
         using var db = (DbContext)Activator.CreateInstance(
@@ -57,17 +68,38 @@ public class TenantFilterGuardTests(TestDatabase database)
         [
             .. db.Model.GetEntityTypes()
                 .Where(e => e.BaseType is null && !e.IsOwned())
-                .Where(e => !e.GetDeclaredQueryFilters().Any(f =>
-                    f.Expression!.ToString().Contains($".{nameof(TenantDbContext.OrganizationId)}", StringComparison.Ordinal)))
+                .Where(e => !e.GetDeclaredQueryFilters().Any(f => RequiresCurrentOrganization(f.Expression!.Body)))
                 .Select(e => e.ClrType.Name),
         ];
     }
+
+    /// <summary>Equality with the context's organization, alone or joined to other conditions by AND only.</summary>
+    private static bool RequiresCurrentOrganization(Expression filter) => filter switch
+    {
+        BinaryExpression { NodeType: ExpressionType.AndAlso } and =>
+            RequiresCurrentOrganization(and.Left) || RequiresCurrentOrganization(and.Right),
+        BinaryExpression { NodeType: ExpressionType.Equal } equal =>
+            IsCurrentOrganization(equal.Left) != IsCurrentOrganization(equal.Right),
+        _ => false,
+    };
+
+    private static bool IsCurrentOrganization(Expression side) =>
+        side is MemberExpression { Member: { Name: nameof(TenantDbContext.OrganizationId) } member }
+        && member.DeclaringType == typeof(TenantDbContext);
 
     private sealed class Declared { public Guid Id { get; set; } public Guid Owner { get; set; } }
 
     private sealed class Forgotten { public Guid Id { get; set; } }
 
     private sealed class OtherFilter { public Guid Id { get; set; } public bool Archived { get; set; } }
+
+    private sealed class DeclaredAndMore { public Guid Id { get; set; } public Guid Owner { get; set; } public bool Archived { get; set; } }
+
+    private sealed class ColumnOnly { public Guid Id { get; set; } public Guid OrganizationId { get; set; } }
+
+    private sealed class OrShared { public Guid Id { get; set; } public Guid Owner { get; set; } public bool Shared { get; set; } }
+
+    private sealed class PlainDbContext(DbContextOptions<PlainDbContext> options) : DbContext(options);
 
     private sealed class ForgetfulDbContext(DbContextOptions<ForgetfulDbContext> options, ICurrentOrganization organization)
         : TenantDbContext(options, organization)
@@ -77,6 +109,12 @@ public class TenantFilterGuardTests(TestDatabase database)
             modelBuilder.Entity<Forgotten>();
             modelBuilder.Entity<OtherFilter>().HasQueryFilter(e => !e.Archived);
             OwnedByTenant<Declared>(modelBuilder, e => e.Owner);
+            modelBuilder.Entity<DeclaredAndMore>().HasQueryFilter(e => e.Owner == OrganizationId && !e.Archived);
+
+            // A later unnamed filter replaces the tenant filter.
+            OwnedByTenant<ColumnOnly>(modelBuilder, e => e.OrganizationId);
+            modelBuilder.Entity<ColumnOnly>().HasQueryFilter(e => e.OrganizationId != Guid.Empty);
+            modelBuilder.Entity<OrShared>().HasQueryFilter(e => e.Owner == OrganizationId || e.Shared);
         }
     }
 }
