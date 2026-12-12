@@ -30,4 +30,33 @@ describe('AppShell menu', () => {
 
     expect(screen.getByRole('button', { name: 'Menüyü aç', expanded: false })).toHaveFocus();
   });
+
+  it.each(['Teklif Hattı', 'Sayfadaki düğme'])('closes with Escape after a click on "%s" took the focus away', async (text) => {
+    const user = userEvent.setup();
+    render(
+      <AppShell title="Karne">
+        <button type="button">Sayfadaki düğme</button>
+      </AppShell>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Menüyü aç' }));
+    await user.click(screen.getByText(text));
+    await user.keyboard('{Escape}');
+
+    expect(screen.getByRole('button', { name: 'Menüyü aç', expanded: false })).toHaveFocus();
+  });
+
+  it('leaves the focus alone on Escape while the menu is closed', async () => {
+    const user = userEvent.setup();
+    render(
+      <AppShell title="Karne">
+        <button type="button">Sayfadaki düğme</button>
+      </AppShell>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Sayfadaki düğme' }));
+    await user.keyboard('{Escape}');
+
+    expect(screen.getByRole('button', { name: 'Sayfadaki düğme' })).toHaveFocus();
+  });
 });

@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { MenuIcon } from '../icons';
 import styles from './AppShell.module.css';
 import { NavMenu } from './NavMenu';
@@ -17,16 +17,26 @@ export function AppShell({ title, organization, children }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
-  const closeOnEscape = (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && menuOpen) {
-      setMenuOpen(false);
-      menuButton.current?.focus();
+  // On the document: the focus may be anywhere, or nowhere after a click on plain text.
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
     }
-  };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [menuOpen]);
 
   return (
     <div className={styles.shell}>
-      <div className={styles.sidebar} onKeyDown={closeOnEscape}>
+      <div className={styles.sidebar}>
         <div className={styles.brand}>
           <span className={styles.logo}>
             ŞİRKET <span className={styles.logoAccent}>KARNESİ</span>
